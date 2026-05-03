@@ -30,6 +30,20 @@ LobeHub 在部署时提供了完善的身份验证服务能力，以下是相关
 - 默认值：`0`
 - 示例：`1`
 
+#### `AUTH_SESSION_EXPIRES_IN`
+
+- 类型：可选
+- 描述：Better Auth 会话最长有效期，单位为秒。自托管部署可用它延长登录保持时间。
+- 默认值：Better Auth 默认值
+- 示例：`2592000`
+
+#### `AUTH_SESSION_UPDATE_AGE`
+
+- 类型：可选
+- 描述：Better Auth 会话刷新间隔，单位为秒。超过该间隔后，下一次认证会话检查可以刷新会话过期时间。
+- 默认值：Better Auth 默认值
+- 示例：`86400`
+
 #### `AUTH_SSO_PROVIDERS`
 
 - 类型：可选

@@ -32,6 +32,20 @@ LobeHub provides a complete authentication service capability when deployed. The
 - Default: `0`
 - Example: `1`
 
+#### `AUTH_SESSION_EXPIRES_IN`
+
+- Type: Optional
+- Description: Better Auth session max age in seconds. Use this to extend self-hosted login persistence.
+- Default: Better Auth default
+- Example: `2592000`
+
+#### `AUTH_SESSION_UPDATE_AGE`
+
+- Type: Optional
+- Description: Better Auth session refresh interval in seconds. After this interval, the next authenticated session check can refresh the session expiration.
+- Default: Better Auth default
+- Example: `86400`
+
 #### `AUTH_SSO_PROVIDERS`
 
 - Type: Optional

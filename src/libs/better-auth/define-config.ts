@@ -176,6 +176,8 @@ export function defineConfig(customOptions: CustomBetterAuthOptions) {
       errorURL: '/auth-error',
     },
     session: {
+      ...(authEnv.AUTH_SESSION_EXPIRES_IN && { expiresIn: authEnv.AUTH_SESSION_EXPIRES_IN }),
+      ...(authEnv.AUTH_SESSION_UPDATE_AGE && { updateAge: authEnv.AUTH_SESSION_UPDATE_AGE }),
       cookieCache: {
         enabled: true,
         maxAge: 2 * 60, // Cache duration in seconds

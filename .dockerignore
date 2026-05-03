@@ -6,4 +6,5 @@ npm-debug.log
 .git
 .github
 *.md
+.env*
 .env.example

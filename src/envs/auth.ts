@@ -73,6 +73,8 @@ declare global {
 
       // ===== Better Auth ===== //
       AUTH_SECRET?: string;
+      AUTH_SESSION_EXPIRES_IN?: string;
+      AUTH_SESSION_UPDATE_AGE?: string;
       AUTH_SSO_PROVIDERS?: string;
       AUTH_TRUSTED_ORIGINS?: string;
 
@@ -110,6 +112,8 @@ export const getAuthConfig = () => {
     client: {},
     server: {
       AUTH_SECRET: z.string().optional(),
+      AUTH_SESSION_EXPIRES_IN: z.coerce.number().int().positive().optional(),
+      AUTH_SESSION_UPDATE_AGE: z.coerce.number().int().positive().optional(),
       AUTH_SSO_PROVIDERS: z.string().optional().default(''),
       AUTH_TRUSTED_ORIGINS: z.string().optional(),
       AUTH_EMAIL_VERIFICATION: z.boolean().optional().default(false),
@@ -202,6 +206,8 @@ export const getAuthConfig = () => {
       AUTH_EMAIL_VERIFICATION: process.env.AUTH_EMAIL_VERIFICATION === '1',
       AUTH_ENABLE_MAGIC_LINK: process.env.AUTH_ENABLE_MAGIC_LINK === '1',
       AUTH_SECRET: process.env.AUTH_SECRET,
+      AUTH_SESSION_EXPIRES_IN: process.env.AUTH_SESSION_EXPIRES_IN || undefined,
+      AUTH_SESSION_UPDATE_AGE: process.env.AUTH_SESSION_UPDATE_AGE || undefined,
       AUTH_SSO_PROVIDERS: process.env.AUTH_SSO_PROVIDERS,
       AUTH_TRUSTED_ORIGINS: process.env.AUTH_TRUSTED_ORIGINS,
       AUTH_ALLOWED_EMAILS: process.env.AUTH_ALLOWED_EMAILS,
