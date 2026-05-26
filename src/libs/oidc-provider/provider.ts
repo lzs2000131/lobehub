@@ -7,6 +7,7 @@ import urlJoin from 'url-join';
 import { serverDBEnv } from '@/config/db';
 import { UserModel } from '@/database/models/user';
 import { appEnv } from '@/envs/app';
+import { authEnv } from '@/envs/auth';
 import { getJWKS } from '@/libs/oidc-provider/jwt';
 import { normalizeLocale } from '@/locales/resources';
 
@@ -18,6 +19,24 @@ import { createInteractionPolicy } from './interaction-policy';
 const logProvider = debug('lobe-oidc:provider');
 
 export const API_AUDIENCE = 'urn:lobehub:chat';
+
+const DEFAULT_OIDC_ACCESS_TOKEN_TTL = 7 * 24 * 3600;
+const DEFAULT_OIDC_LONG_LIVED_TTL = 30 * 24 * 60 * 60;
+
+export const getOIDCTTL = () => {
+  const longLivedTTL = authEnv.AUTH_SESSION_EXPIRES_IN ?? DEFAULT_OIDC_LONG_LIVED_TTL;
+
+  return {
+    AccessToken: DEFAULT_OIDC_ACCESS_TOKEN_TTL,
+    AuthorizationCode: 600,
+    DeviceCode: 600,
+    Grant: longLivedTTL,
+    IdToken: 3600,
+    Interaction: 3600,
+    RefreshToken: longLivedTTL,
+    Session: longLivedTTL,
+  };
+};
 
 /**
  * Get cookie keys using KEY_VAULTS_SECRET
@@ -303,17 +322,7 @@ export const createOIDCProvider = async (db: LobeChatDatabase): Promise<Provider
     scopes: defaultScopes,
 
     // 8. Token TTL
-    ttl: {
-      AccessToken: 7 * 24 * 3600, // 7 days
-      AuthorizationCode: 600, // 10 minutes
-      DeviceCode: 600, // 10 minutes (if enabled)
-
-      IdToken: 3600, // 1 hour
-      Interaction: 3600, // 1 hour
-
-      RefreshToken: 30 * 24 * 60 * 60, // 30 days
-      Session: 30 * 24 * 60 * 60, // 30 days
-    },
+    ttl: getOIDCTTL(),
   };
 
   // Create provider instance

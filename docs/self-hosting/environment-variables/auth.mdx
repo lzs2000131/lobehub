@@ -35,8 +35,8 @@ LobeHub provides a complete authentication service capability when deployed. The
 #### `AUTH_SESSION_EXPIRES_IN`
 
 - Type: Optional
-- Description: Better Auth session max age in seconds. Use this to extend self-hosted login persistence.
-- Default: Better Auth default
+- Description: Auth session max age in seconds. Use this to extend self-hosted login persistence. This also controls OIDC Grant/RefreshToken/Session TTL for desktop and mobile clients.
+- Default: Better Auth default for web sessions, 30 days for OIDC clients
 - Example: `2592000`
 
 #### `AUTH_SESSION_UPDATE_AGE`

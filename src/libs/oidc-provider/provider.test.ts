@@ -86,6 +86,24 @@ describe('OIDC Provider - Market Client Integration', () => {
 
       vi.doUnmock('@/envs/app');
     }, 10000);
+
+    it('should use configured auth session duration for OIDC long-lived tokens', async () => {
+      vi.doMock('@/envs/auth', () => ({
+        authEnv: {
+          AUTH_SESSION_EXPIRES_IN: 31_536_000,
+        },
+      }));
+
+      const { getOIDCTTL } = await import('./provider');
+      const ttl = getOIDCTTL();
+
+      expect(ttl.AccessToken).toBe(7 * 24 * 3600);
+      expect(ttl.Grant).toBe(31_536_000);
+      expect(ttl.RefreshToken).toBe(31_536_000);
+      expect(ttl.Session).toBe(31_536_000);
+
+      vi.doUnmock('@/envs/auth');
+    });
   });
 
   describe('Name Resolution Priority', () => {
